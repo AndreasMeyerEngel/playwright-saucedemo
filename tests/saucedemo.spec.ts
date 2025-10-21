@@ -16,6 +16,7 @@ test.describe("Cenários de Teste Saucedemo", () => {
   test("Cenário 1: Fluxo de compra (standard_user)", async ({ page }) => {
     const loginPage = new LoginPage(page);
     const inventoryPage = new InventoryPage(page);
+    const cartPage = new CartPage(page);
 
     // 1. Login
     await loginPage.goto();
@@ -32,9 +33,8 @@ test.describe("Cenários de Teste Saucedemo", () => {
     await expect(page).toHaveURL(/.*cart\.html/);
 
     // 4. Validação
-    const cartItems = new CartPage(page).cartItems;
-    await expect(cartItems).toHaveCount(1);
-    await expect(cartItems.first()).toContainText("Sauce Labs Bolt T-Shirt");
+    await expect(cartPage.cartItems).toHaveCount(1);
+    await expect(cartPage.cartItems.first()).toContainText("Sauce Labs Bolt T-Shirt");
 
     // 5. Finalizar o pedido
     await completeCheckout(page, CHECKOUT_INFO);
@@ -45,6 +45,7 @@ test.describe("Cenários de Teste Saucedemo", () => {
   }) => {
     const loginPage = new LoginPage(page);
     const inventoryPage = new InventoryPage(page);
+    const cartPage = new CartPage(page);
 
     // 1. Login
     await loginPage.goto();
@@ -61,9 +62,8 @@ test.describe("Cenários de Teste Saucedemo", () => {
     await expect(page).toHaveURL(/.*cart\.html/);
 
     // 4. Validação
-    const cartItems = new CartPage(page).cartItems;
-    await expect(cartItems).toHaveCount(1);
-    await expect(cartItems.first()).toContainText("Sauce Labs Bolt T-Shirt");
+    await expect(cartPage.cartItems).toHaveCount(1);
+    await expect(cartPage.cartItems.first()).toContainText("Sauce Labs Bolt T-Shirt");
 
     // 5. Finalizar o pedido
     await completeCheckout(page, CHECKOUT_INFO);
